@@ -81,6 +81,8 @@ Paired comparison at 10 s:
 
 > **Under review:** SkillCorner fills in positions for players who are off screen, and I have not yet confirmed that those positions contain no information about the near future. A rerun using only the players actually seen on screen is in progress; the tracking-quality results in this section are provisional until it is done.
 
+> **Caveat on broadcast tracking:** in SkillCorner data, which players are visible reflects where the camera is pointing, and positions of off-screen players are filled in by extrapolation. Both carry information about where the action is that has nothing to do with football, and I found they affect different scores differently. Results on poorly tracked frames (fewer than about 16 players detected) should not be interpreted; the comparison on well-tracked frames is the one to trust.
+
 ![AUC by tracking quality](docs/external_by_detection.png)
 
 *AUC at 10 s in bands of how many players were actually detected. The simple scores fall apart when most players are extrapolated; the look-ahead score does not.*

@@ -130,6 +130,25 @@ def paired_by_detection(table, thresholds=(12, 16), n_boot=500):
             rows.append(dict(min_detected=k, comparison=name, frames=len(sub), auc_diff=d, ci_low=lo, ci_high=hi))
     return pd.DataFrame(rows)
 
+def well_tracked_report(table, thresholds=(16, 20), n_boot=500):
+    """Frames where nearly every player was actually seen: AUC of each score and paired differences.
+    These are the frames where broadcast extrapolation and camera framing matter least."""
+    names = [("ball_xt", "xT at ball"), ("depth", "depth"), ("share", "published"),
+             ("share_tuned", "look-ahead"), ("gnn", "graph network")]
+    pairs = [("share_tuned", "share", "look-ahead vs published"), ("share_tuned", "depth", "look-ahead vs team depth")]
+    if "gnn" in table.columns:
+        pairs += [("gnn", "share_tuned", "graph network vs look-ahead"), ("gnn", "depth", "graph network vs team depth")]
+    aucs, paired = [], []
+    for k in thresholds:
+        sub = table[table["n_detected"] >= k]
+        row = dict(min_detected=k, frames=len(sub), positive=int(sub["label"].sum()))
+        row.update({name: auc(sub[col], sub["label"]) for col, name in names if col in sub.columns})
+        aucs.append(row)
+        for a, b, label in pairs:
+            d, lo, hi, _ = paired_bootstrap(sub, a, b, n_boot=n_boot, block_frames=BLOCK_FRAMES)
+            paired.append(dict(min_detected=k, comparison=label, auc_diff=d, ci_low=lo, ci_high=hi))
+    return pd.DataFrame(aucs), pd.DataFrame(paired)
+
 
 def paired_external(table):
     return paired_summary(table, block_frames=BLOCK_FRAMES)

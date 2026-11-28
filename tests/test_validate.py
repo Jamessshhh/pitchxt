@@ -102,3 +102,21 @@ def test_detection_bins_and_paired_by_detection_run_on_a_synthetic_table():
     assert bins["frames"].sum() <= n and (bins["look-ahead"] > bins["published"]).all()
     paired = paired_by_detection(table, n_boot=100)
     assert set(paired["min_detected"]) == {12, 16} and (paired["auc_diff"] > 0).all()
+
+
+
+def test_auc_ignores_missing_scores_and_well_tracked_report_runs():
+    from pitchxt.external import well_tracked_report
+
+    assert auc([np.nan, 0.1, 0.2, 0.8, 0.9], [True, False, False, True, True]) == 1.0
+    assert np.isnan(auc([np.nan, np.nan], [True, False]))
+
+    rng = np.random.default_rng(5)
+    n = 5000
+    label = rng.random(n) < 0.2
+    table = pd.DataFrame({"game": "1", "frame": np.arange(n) * 10, "label": label, "n_detected": rng.integers(8, 23, n)})
+    for col, signal in (("ball_xt", 0.3), ("depth", 0.4), ("share", 0.5), ("share_tuned", 0.8), ("gnn", 1.2)):
+        table[col] = signal * label + rng.normal(0, 1, n)
+    aucs, paired = well_tracked_report(table, n_boot=100)
+    assert list(aucs["min_detected"]) == [16, 20] and (aucs["frames"] > 0).all()
+    assert "graph network vs look-ahead" in set(paired["comparison"]) and (paired["auc_diff"] > 0).all()

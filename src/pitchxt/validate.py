@@ -29,20 +29,21 @@ ALL_SCORES = (
     ("share", "threat share, Spearman control x xT"),
     ("share_tuned", "threat share, Spearman + 5 s look-ahead"),
     ("gnn", "graph attention network (learned)"),
-    ("gnn", "graph attention network (learned)"),
     ("gnn_dropout", "graph network, trained with player dropout"),
 )
 
 
 def auc(score, label):
-    """ROC AUC via the rank-sum formula (ties get average ranks)."""
-    score = pd.Series(np.asarray(score, dtype=float))
+    """ROC AUC via the rank-sum formula (ties get average ranks). Rows with a missing score are ignored."""
+    score = np.asarray(score, dtype=float)
     label = np.asarray(label, dtype=bool)
+    ok = ~np.isnan(score)
+    score, label = score[ok], label[ok]
     n1 = int(label.sum())
     n0 = len(label) - n1
     if n1 == 0 or n0 == 0:
         return np.nan
-    ranks = score.rank().to_numpy()
+    ranks = pd.Series(score).rank().to_numpy()
     return (ranks[label].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
 
 

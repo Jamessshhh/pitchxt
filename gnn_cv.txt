@@ -1,14 +1,4 @@
 9 matches, 12 epochs per fold
-building graph data for 9 matches with 3 workers...
-  finished 1
-  finished 2
-  finished J03WMX
-  finished J03WN1
-  finished J03WPY
-  finished J03WOH
-  finished J03WQQ
-  finished J03WOY
-  finished J03WR9
 fold 0: train on ['1', '2', 'J03WMX', 'J03WN1', 'J03WOH', 'J03WR9'], test on ['J03WPY', 'J03WQQ', 'J03WOY']
     {'epoch': 1, 'train_loss': 0.1876, 'eval_auc': np.float64(0.8651)}
     {'epoch': 2, 'train_loss': 0.0991, 'eval_auc': np.float64(0.8802)}
