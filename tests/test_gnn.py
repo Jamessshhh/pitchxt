@@ -93,3 +93,14 @@ def test_player_dropout_training_still_learns_and_handles_missing_players():
     nodes = test[0].copy()
     nodes[~sparse] = 0.0
     assert predict(model, nodes, sparse).shape == (600,)
+
+
+
+def test_ablation_flags_zero_only_the_requested_velocities():
+    d = _data(8)
+    full = make_rows(d)[0]
+    no_ball = make_rows(d, drop=("ball_velocity",))[0]
+    no_vel = make_rows(d, drop=("ball_velocity", "player_velocity"))[0]
+    assert np.abs(full[:, -1, 2:4]).sum() > 0 and np.abs(full[:, :-1, 2:4]).sum() > 0
+    assert (no_ball[:, -1, 2:4] == 0).all() and np.allclose(no_ball[:, :-1], full[:, :-1])      # players untouched
+    assert (no_vel[:, :, 2:4] == 0).all() and np.allclose(no_vel[:, :, [0, 1, 4, 5, 6]], full[:, :, [0, 1, 4, 5, 6]])

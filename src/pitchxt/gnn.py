@@ -20,12 +20,15 @@ NODE_FEATURES = 7                                        # x, y, vx, vy, is_own,
 EDGE_FEATURES = 6                                        # dx, dy, distance, dvx, dvy, same_team
 
 
-def make_rows(data, horizon=10):
+def make_rows(data, horizon=10, drop=()):
     """Two graphs per frame (home's view first, then away's), as arrays.
 
     Returns nodes (2n, 2P+1, 7), mask (2n, 2P+1), labels (2n,) and a meta DataFrame (frame, team,
     n_detected). Node order: own players, opponent players, ball (always last). The away view is the
-    home view rotated by 180 degrees, so the viewing team always attacks toward +x."""
+    home view rotated by 180 degrees, so the viewing team always attacks toward +x.
+
+    drop removes parts of the input for ablations: "ball_velocity" zeroes the ball's velocity,
+    "player_velocity" zeroes every player's velocity."""
     n, _, P, _ = data["players"].shape
     nodes = np.zeros((2 * n, 2 * P + 1, NODE_FEATURES), dtype=np.float32)
     mask = np.zeros((2 * n, 2 * P + 1), dtype=bool)
@@ -45,6 +48,10 @@ def make_rows(data, horizon=10):
         nodes[sl, -1, 6] = 1.0
         mask[sl, -1] = True
     nodes[~mask] = 0.0                                   # absent players carry no information at all
+    if "ball_velocity" in drop:
+        nodes[:, -1, 2:4] = 0.0
+    if "player_velocity" in drop:
+        nodes[:, :-1, 2:4] = 0.0
     y = np.concatenate([data[f"y_home_{horizon}"], data[f"y_away_{horizon}"]]).astype(np.float32)
     meta = pd.DataFrame({"frame": np.tile(data["frames"], 2), "team": ["home"] * n + ["away"] * n,
                          "n_detected": np.tile(data["n_detected"], 2)})
@@ -184,10 +191,10 @@ def prediction_table(game, meta, p):
     return out
 
 
-def cross_validate_gnn(datasets, names, k=3, seed=0, horizon=10, device="cpu", **train_kw):
+def cross_validate_gnn(datasets, names, k=3, seed=0, horizon=10, device="cpu", drop=(), **train_kw):
     """Match-level k-fold with the same fold assignment as tune.cross_validate (same seed, same order).
     Returns a table of out-of-fold predictions: game, frame, team, n_detected, gnn."""
-    rows = [make_rows(d, horizon) for d in datasets]
+    rows = [make_rows(d, horizon, drop) for d in datasets]
     n_m = len(datasets)
     k = min(k, n_m)
     order = np.random.default_rng(seed).permutation(n_m)
