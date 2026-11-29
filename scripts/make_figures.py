@@ -17,7 +17,7 @@ from pitchxt.pitch_control import plot_pitch_control
 from pitchxt.plots import detection_chart, validation_chart
 from pitchxt.skillcorner import downloaded_skillcorner, load_skillcorner_shots
 from pitchxt.tracking import add_velocities, load_tracking, to_single_direction
-from pitchxt.validate import TUNED_PARAMS, precompute_tuned, run_validation
+from pitchxt.validate import TUNED_PARAMS, _summarise, precompute_tuned, run_validation
 from pitchxt.value import plot_value_map
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +40,24 @@ def _external_summary(horizon_s, sc_ids, grid):
     if path.exists():
         return pd.read_csv(path)
     _, summary = run_external(sc_ids, grid, TUNED_PARAMS, horizon_s=horizon_s)
+    summary.to_csv(path, index=False)
+    return summary
+
+GNN_KEEP = ["attacking depth (own - opponent)", "threat share, Spearman control x xT",
+            "threat share, Spearman + 5 s look-ahead", "graph attention network (learned)"]
+OOF_PATH = ROOT / "data" / "processed" / "gnn_oof_gnn_full.parquet"      # written by scripts/gnn_ablation.py
+
+
+def _gnn_summary(horizon_s, games, grid):
+    """AUC summary of the cross-validated graph network next to the hand-built scores, cached."""
+    path = ROOT / "data" / "processed" / f"gnn_summary_{horizon_s}s.csv"
+    if path.exists():
+        return pd.read_csv(path)
+    oof = pd.read_parquet(OOF_PATH)[["game", "frame", "team", "gnn"]]
+    table, _ = run_validation(games, grid, horizon_s=horizon_s, tuned=TUNED_PARAMS)
+    table = table.merge(oof, on=["game", "frame", "team"], how="inner")
+    summary = _summarise(table)
+    summary = summary[summary["score"].isin(GNN_KEEP)]
     summary.to_csv(path, index=False)
     return summary
 
@@ -109,6 +127,14 @@ def main():
         bins = detection_bins(external_labelled_table(sc_ids, grid, TUNED_PARAMS, horizon_s=10))
         detection_chart(bins, "External test: AUC by tracking quality", OUT / "external_by_detection.png")
         print("saved external_by_detection.png")
+
+        # 6. learned vs hand-built (out-of-fold predictions saved by scripts/gnn_ablation.py)
+    if OOF_PATH.exists():
+        gnn_results = [_gnn_summary(h, GAMES, grid) for h in horizons]
+        validation_chart(gnn_results, horizons,
+                        f"Graph network (cross-validated by match) vs hand-built scores: {len(GAMES)} matches, {n_shots} shots",
+                        OUT / "gnn_auc.png")
+        print("saved gnn_auc.png")
 
 
 if __name__ == "__main__":

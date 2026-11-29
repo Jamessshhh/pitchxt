@@ -6,6 +6,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 BAR_COLOURS = ["#9aa5b1", "#d9a441", "#5b8def", "#d6455d", "#7b2d8e", "#2a9d8f", "#8fd3c7"]
+NAME_COLOURS = {
+    "xT at ball location": "#9aa5b1",
+    "attacking depth (own - opponent)": "#d9a441",
+    "threat share, Voronoi control x xT": "#5b8def",
+    "threat share, Spearman control x xT": "#d6455d",
+    "threat share, Spearman + 5 s look-ahead": "#7b2d8e",
+    "graph attention network (learned)": "#2a9d8f",
+    "graph network, trained with player dropout": "#8fd3c7",
+}
 LINE_STYLES = {"xT at ball": ("#9aa5b1", "o"), "depth": ("#d9a441", "s"),
                "published": ("#d6455d", "^"), "look-ahead": ("#7b2d8e", "D"), "graph network": ("#2a9d8f", "P"),
                "graph network (dropout)": ("#8fd3c7", "X")}
@@ -21,7 +30,7 @@ def validation_chart(results, horizons, title, path):
         lo = np.array([r.loc[r.score == name, "ci_low"].iloc[0] for r in results])
         hi = np.array([r.loc[r.score == name, "ci_high"].iloc[0] for r in results])
         ax.bar(np.arange(len(horizons)) + (i - (len(names) - 1) / 2) * width, aucs, width, label=name,
-               color=BAR_COLOURS[i], yerr=[aucs - lo, hi - aucs], capsize=3, ecolor="#333")
+        color=NAME_COLOURS.get(name, BAR_COLOURS[i % len(BAR_COLOURS)]), yerr=[aucs - lo, hi - aucs], capsize=3, ecolor="#333")
     ax.set_xticks(range(len(horizons)))
     ax.set_xticklabels([f"shot within {h} s" for h in horizons])
     ax.set_ylim(0.5, 1.0)
