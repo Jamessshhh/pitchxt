@@ -1,0 +1,31 @@
+57976 frames, 1712 positive (base rate 3.0%)
+
+=== ranking metrics (shot within 10 s) ===
+                         score   auc    ap  ap_lo  ap_hi  precision@1%  precision@2%  precision@5%  lift@2%
+                    xT at ball 0.791 0.083  0.072  0.100         0.100         0.089         0.090    3.007
+                    team depth 0.804 0.132  0.111  0.171         0.257         0.209         0.172    7.065
+           Spearman, published 0.821 0.134  0.112  0.172         0.250         0.210         0.159    7.123
+     Spearman + 5 s look-ahead 0.868 0.149  0.126  0.176         0.224         0.201         0.176    6.802
+             trees on geometry 0.891 0.216  0.187  0.249         0.321         0.299         0.256   10.130
+trees on geometry + hand-built 0.890 0.221  0.191  0.256         0.338         0.315         0.252   10.656
+                 graph network 0.900 0.219  0.192  0.249         0.281         0.292         0.261    9.897
+
+chance level for average precision = the base rate; lift@2% = precision in the top 2% / base rate
+
+=== probability quality (the three models that output probabilities) ===
+                         score  brier  brier_skill  mean_prediction
+                 graph network 0.0249       0.1305           0.0294
+             trees on geometry 0.0258       0.1002           0.0242
+trees on geometry + hand-built 0.0257       0.1023           0.0239
+saved docs/calibration.png
+
+=== is it just field position? AUC by where the ball is (in the viewing team's attacking direction) ===
+                    stratum  frames  positive  base_rate  xT at ball  team depth  Spearman, published  Spearman + 5 s look-ahead  trees on geometry  trees on geometry + hand-built  graph network
+defensive third (x < -17.5)   15861        39      0.002       0.647       0.533                0.567                      0.736              0.672                           0.695          0.744
+               middle third   26251       429      0.016       0.643       0.588                0.641                      0.780              0.810                           0.811          0.831
+ attacking third (x > 17.5)   15864      1244      0.078       0.570       0.712                0.739                      0.776              0.839                           0.836          0.843
+attacking third only, graph network minus trees on geometry: AUC +0.005 (-0.005 to +0.016), AP -0.004 (-0.025 to +0.019)
+attacking third only, trees on geometry minus Spearman + 5 s look-ahead: AUC +0.063 (+0.042 to +0.084), AP +0.080 (+0.046 to +0.107)
+attacking third only, graph network minus Spearman + 5 s look-ahead: AUC +0.068 (+0.045 to +0.091), AP +0.076 (+0.047 to +0.104)
+attacking third only, trees on geometry minus xT at ball: AUC +0.268 (+0.244 to +0.298), AP +0.166 (+0.134 to +0.195)
+attacking third only, Spearman + 5 s look-ahead minus xT at ball: AUC +0.205 (+0.167 to +0.243), AP +0.086 (+0.063 to +0.112)
