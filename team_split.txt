@@ -1,0 +1,64 @@
+teams per match:
+  1        ['metrica (anonymised)']
+  2        ['metrica (anonymised)']
+  J03WMX   ['1. FC Köln', 'FC Bayern München']
+  J03WN1   ['Bayer 04 Leverkusen', 'VfL Bochum 1848']
+  J03WPY   ['1. FC Nürnberg', 'Fortuna Düsseldorf']
+  J03WOH   ['Fortuna Düsseldorf', 'SSV Jahn Regensburg']
+  J03WQQ   ['FC St. Pauli', 'Fortuna Düsseldorf']
+  J03WOY   ['F.C. Hansa Rostock', 'Fortuna Düsseldorf']
+  J03WR9   ['1. FC Kaiserslautern', 'Fortuna Düsseldorf']
+
+folds used so far (match-level split):
+  fold 0: test ['J03WPY', 'J03WQQ', 'J03WOY'], teams also present in training matches: ['Fortuna Düsseldorf', 'Fortuna Düsseldorf', 'Fortuna Düsseldorf']
+  fold 1: test ['1', 'J03WN1', 'J03WOH'], teams also present in training matches: ['metrica (anonymised)', 'Fortuna Düsseldorf']
+  fold 2: test ['2', 'J03WMX', 'J03WR9'], teams also present in training matches: ['metrica (anonymised)', 'Fortuna Düsseldorf']
+
+team-safe folds: [['J03WPY', 'J03WOH', 'J03WQQ', 'J03WOY', 'J03WR9'], ['1', '2'], ['J03WMX', 'J03WN1']]
+fold 0: train on ['1', '2', 'J03WMX', 'J03WN1'], test on ['J03WPY', 'J03WOH', 'J03WQQ', 'J03WOY', 'J03WR9']
+    {'epoch': 1, 'train_loss': 0.2126, 'eval_auc': np.float64(0.8439)}
+    {'epoch': 2, 'train_loss': 0.0989, 'eval_auc': np.float64(0.8807)}
+    {'epoch': 3, 'train_loss': 0.0928, 'eval_auc': np.float64(0.8817)}
+    {'epoch': 4, 'train_loss': 0.0925, 'eval_auc': np.float64(0.8846)}
+    {'epoch': 5, 'train_loss': 0.0905, 'eval_auc': np.float64(0.8915)}
+    {'epoch': 6, 'train_loss': 0.0893, 'eval_auc': np.float64(0.8935)}
+    {'epoch': 7, 'train_loss': 0.087, 'eval_auc': np.float64(0.8934)}
+    {'epoch': 8, 'train_loss': 0.0853, 'eval_auc': np.float64(0.8918)}
+    {'epoch': 9, 'train_loss': 0.0849, 'eval_auc': np.float64(0.8939)}
+    {'epoch': 10, 'train_loss': 0.0832, 'eval_auc': np.float64(0.8929)}
+    {'epoch': 11, 'train_loss': 0.0822, 'eval_auc': np.float64(0.8936)}
+    {'epoch': 12, 'train_loss': 0.0815, 'eval_auc': np.float64(0.8935)}
+fold 1: train on ['J03WMX', 'J03WN1', 'J03WPY', 'J03WOH', 'J03WQQ', 'J03WOY', 'J03WR9'], test on ['1', '2']
+    {'epoch': 1, 'train_loss': 0.1718, 'eval_auc': np.float64(0.9014)}
+    {'epoch': 2, 'train_loss': 0.1053, 'eval_auc': np.float64(0.9169)}
+    {'epoch': 3, 'train_loss': 0.103, 'eval_auc': np.float64(0.9274)}
+    {'epoch': 4, 'train_loss': 0.1006, 'eval_auc': np.float64(0.9235)}
+    {'epoch': 5, 'train_loss': 0.099, 'eval_auc': np.float64(0.9305)}
+    {'epoch': 6, 'train_loss': 0.0983, 'eval_auc': np.float64(0.9247)}
+    {'epoch': 7, 'train_loss': 0.0967, 'eval_auc': np.float64(0.9296)}
+    {'epoch': 8, 'train_loss': 0.0957, 'eval_auc': np.float64(0.933)}
+    {'epoch': 9, 'train_loss': 0.0943, 'eval_auc': np.float64(0.9322)}
+    {'epoch': 10, 'train_loss': 0.0931, 'eval_auc': np.float64(0.9336)}
+    {'epoch': 11, 'train_loss': 0.0918, 'eval_auc': np.float64(0.9333)}
+    {'epoch': 12, 'train_loss': 0.0909, 'eval_auc': np.float64(0.9332)}
+fold 2: train on ['1', '2', 'J03WPY', 'J03WOH', 'J03WQQ', 'J03WOY', 'J03WR9'], test on ['J03WMX', 'J03WN1']
+    {'epoch': 1, 'train_loss': 0.1628, 'eval_auc': np.float64(0.8702)}
+    {'epoch': 2, 'train_loss': 0.105, 'eval_auc': np.float64(0.8812)}
+    {'epoch': 3, 'train_loss': 0.1024, 'eval_auc': np.float64(0.8851)}
+    {'epoch': 4, 'train_loss': 0.0999, 'eval_auc': np.float64(0.8886)}
+    {'epoch': 5, 'train_loss': 0.0987, 'eval_auc': np.float64(0.8915)}
+    {'epoch': 6, 'train_loss': 0.0976, 'eval_auc': np.float64(0.8913)}
+    {'epoch': 7, 'train_loss': 0.0952, 'eval_auc': np.float64(0.8928)}
+    {'epoch': 8, 'train_loss': 0.0943, 'eval_auc': np.float64(0.8931)}
+    {'epoch': 9, 'train_loss': 0.092, 'eval_auc': np.float64(0.8944)}
+    {'epoch': 10, 'train_loss': 0.0911, 'eval_auc': np.float64(0.8943)}
+    {'epoch': 11, 'train_loss': 0.089, 'eval_auc': np.float64(0.8932)}
+    {'epoch': 12, 'train_loss': 0.0884, 'eval_auc': np.float64(0.8927)}
+
+=== shot within 10 s, 57976 frames ===
+                       score   auc  ci_low  ci_high
+   Spearman + 5 s look-ahead 0.868   0.852    0.882
+  network, match-level folds 0.900   0.887    0.912
+network, team-disjoint folds 0.901   0.889    0.911
+gnn_team minus share_tuned: +0.0333 (95% interval +0.0248 to +0.0413)
+gnn_team minus gnn_match: +0.0010 (95% interval -0.0024 to +0.0045)

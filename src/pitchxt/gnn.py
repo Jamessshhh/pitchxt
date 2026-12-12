@@ -12,6 +12,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from .folds import match_folds
 from .validate import auc
 
 POS_SCALE = np.array([52.5, 34.0], dtype=np.float32)    # metres -> roughly [-1, 1]
@@ -191,14 +192,16 @@ def prediction_table(game, meta, p):
     return out
 
 
-def cross_validate_gnn(datasets, names, k=3, seed=0, horizon=10, device="cpu", drop=(), **train_kw):
-    """Match-level k-fold with the same fold assignment as tune.cross_validate (same seed, same order).
-    Returns a table of out-of-fold predictions: game, frame, team, n_detected, gnn."""
+def cross_validate_gnn(datasets, names, k=3, seed=0, horizon=10, device="cpu", drop=(), folds=None, fold_seed=0,
+                       **train_kw):
+    """Match-level k-fold. By default the folds are those of tune.cross_validate (fold_seed 0); pass `folds`
+    (lists of indices into `datasets`) to use another split, for example one that keeps teams apart. `seed`
+    controls only the network's initialisation and batch order, so changing it repeats the experiment on
+    identical folds. Returns a table of out-of-fold predictions: game, frame, team, n_detected, gnn."""
     rows = [make_rows(d, horizon, drop) for d in datasets]
     n_m = len(datasets)
-    k = min(k, n_m)
-    order = np.random.default_rng(seed).permutation(n_m)
-    folds = [sorted(order[i::k].tolist()) for i in range(k)]
+    if folds is None:
+        folds = match_folds(n_m, k, fold_seed)
     parts = []
     for fi, test in enumerate(folds):
         train = [m for m in range(n_m) if m not in test]
