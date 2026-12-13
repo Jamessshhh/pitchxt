@@ -74,5 +74,5 @@ def fold_leakage(folds, games, teams):
     for fi, test in enumerate(folds):
         test_teams = set().union(*(teams[games[i]] for i in test))
         train_teams = set().union(*(teams[games[i]] for i in range(len(games)) if i not in test))
-        out.append(dict(fold=fi, test_games=[games[i] for i in test], shared=sorted(test_teams & train_teams)))
+        out.append({"fold": fi, "test_games": [games[i] for i in test], "shared": sorted(test_teams & train_teams)})
     return out

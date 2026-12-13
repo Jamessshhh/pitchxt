@@ -9,7 +9,12 @@ import numpy as np
 
 from pitchxt.pitch_control import plot_pitch_control
 from pitchxt.skillcorner import FPS, downloaded_skillcorner, load_skillcorner_match
-from pitchxt.tracking import add_velocities, home_attacks_right_first_half, player_ids, to_single_direction
+from pitchxt.tracking import (
+    add_velocities,
+    home_attacks_right_first_half,
+    player_ids,
+    to_single_direction,
+)
 
 ids = downloaded_skillcorner()
 if not ids:

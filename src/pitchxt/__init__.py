@@ -1,4 +1,4 @@
 from .pitch import draw_pitch, plot_grid
-from .xt import fit_xt, xt_lookup, add_xt
+from .xt import add_xt, fit_xt, xt_lookup
 
-__all__ = ["draw_pitch", "plot_grid", "fit_xt", "xt_lookup", "add_xt"]
+__all__ = ["add_xt", "draw_pitch", "fit_xt", "plot_grid", "xt_lookup"]

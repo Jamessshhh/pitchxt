@@ -9,7 +9,13 @@ from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
 from pitchxt.gnn import cross_validate_gnn
 from pitchxt.gnn_data import build_graph_data, precompute_graph_data
-from pitchxt.validate import (TUNED_PARAMS, _summarise, paired_summary, precompute_tuned, run_validation)
+from pitchxt.validate import (
+    TUNED_PARAMS,
+    _summarise,
+    paired_summary,
+    precompute_tuned,
+    run_validation,
+)
 
 if __name__ == "__main__":             # required: data building uses worker processes
     epochs = int(sys.argv[1]) if len(sys.argv) > 1 else 12

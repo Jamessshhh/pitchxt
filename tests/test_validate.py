@@ -52,7 +52,7 @@ def test_paired_bootstrap_detects_a_better_score():
         "good": label * 1.0 + rng.normal(0, 0.8, n),     # informative
         "noise": rng.normal(0, 1, n),                    # pure noise
     })
-    diff, lo, hi, p = paired_bootstrap(table, "good", "noise", n_boot=200)
+    diff, lo, _hi, p = paired_bootstrap(table, "good", "noise", n_boot=200)
     assert diff > 0.2 and lo > 0 and p > 0.99
     same, *_ = paired_bootstrap(table, "good", "good", n_boot=50)
     assert same == 0

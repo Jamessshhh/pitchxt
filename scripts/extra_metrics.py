@@ -16,9 +16,21 @@ from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
 from pitchxt.features import geometry_features
 from pitchxt.gnn_data import build_graph_data, precompute_graph_data
-from pitchxt.metrics import (average_precision, brier, brier_skill, calibration_table, metric_summary,
-                             paired_stat_diff, stratified_auc)
-from pitchxt.validate import TUNED_PARAMS, paired_bootstrap, precompute_tuned, run_validation
+from pitchxt.metrics import (
+    average_precision,
+    brier,
+    brier_skill,
+    calibration_table,
+    metric_summary,
+    paired_stat_diff,
+    stratified_auc,
+)
+from pitchxt.validate import (
+    TUNED_PARAMS,
+    paired_bootstrap,
+    precompute_tuned,
+    run_validation,
+)
 
 PROC = Path("data/processed")
 SCORES = {"ball_xt": "xT at ball", "depth": "team depth", "share": "Spearman, published",

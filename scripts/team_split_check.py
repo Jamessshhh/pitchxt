@@ -16,7 +16,14 @@ from pitchxt.folds import match_folds
 from pitchxt.gnn import cross_validate_gnn
 from pitchxt.gnn_data import build_graph_data, precompute_graph_data
 from pitchxt.teams import fold_leakage, team_safe_folds, teams_by_game
-from pitchxt.validate import (TUNED_PARAMS, auc, bootstrap_auc, paired_bootstrap, precompute_tuned, run_validation)
+from pitchxt.validate import (
+    TUNED_PARAMS,
+    auc,
+    bootstrap_auc,
+    paired_bootstrap,
+    precompute_tuned,
+    run_validation,
+)
 
 PROC = Path("data/processed")
 

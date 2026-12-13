@@ -16,7 +16,13 @@ import pandas as pd
 from pitchxt import fit_xt
 from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
-from pitchxt.tune import build_cache, cross_validate, grid_trials_for, pooled_auc, run_search
+from pitchxt.tune import (
+    build_cache,
+    cross_validate,
+    grid_trials_for,
+    pooled_auc,
+    run_search,
+)
 
 # mode: (row parameter, row values, row label, column parameter, column values, column label, image name)
 MODES = {

@@ -3,8 +3,15 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from pitchxt.gnn import (NODE_FEATURES, PitchGAT, cross_validate_gnn, make_rows, pairwise_features, predict,
-                         train_model)
+from pitchxt.gnn import (
+    NODE_FEATURES,
+    PitchGAT,
+    cross_validate_gnn,
+    make_rows,
+    pairwise_features,
+    predict,
+    train_model,
+)
 from pitchxt.gnn_data import MAX_PER_TEAM
 
 
@@ -24,13 +31,13 @@ def _data(n=200, seed=0, signal=True):
     ball = np.concatenate([rng.normal(0, 15, (n, 2)), rng.normal(0, 3, (n, 2))], axis=1).astype(np.float32)
     frames = np.arange(n) * 25 + 1000
     label = push if signal else rng.random(n) < 0.3
-    return dict(players=players, mask=mask, ball=ball, frames=frames, n_detected=np.full(n, 20),
-                y_home_10=label, y_away_10=np.zeros(n, dtype=bool))
+    return {"players": players, "mask": mask, "ball": ball, "frames": frames, "n_detected": np.full(n, 20),
+                "y_home_10": label, "y_away_10": np.zeros(n, dtype=bool)}
 
 
 def test_rows_are_oriented_from_each_teams_own_point_of_view():
     d = _data(8)
-    nodes, mask, y, meta = make_rows(d)
+    nodes, mask, _y, meta = make_rows(d)
     n = 8
     assert nodes.shape == (2 * n, 2 * MAX_PER_TEAM + 1, NODE_FEATURES) and meta["team"].tolist() == ["home"] * n + ["away"] * n
     # the home view's own players are the home players, the away view's own players are the away players, rotated 180 degrees

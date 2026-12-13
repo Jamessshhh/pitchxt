@@ -1,9 +1,16 @@
 [project]
 name = "pitchxt"
-version = "0.1.0"
-description = "Pitch control and expected threat (xT) from open football data"
+version = "1.0.0"
+description = "Pitch control, expected threat and a learned graph model for shot prediction from football tracking data"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ritesh Mahara" }]
 requires-python = ">=3.9"
 dependencies = ["numpy", "pandas", "matplotlib"]
+
+[project.optional-dependencies]
+gnn = ["torch", "scikit-learn"]
+dev = ["pytest", "ruff", "pyarrow"]
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -12,6 +19,12 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["src"]
 
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E9", "F"]     # syntax errors and pyflakes: unused or undefined names, i.e. real bugs, not style

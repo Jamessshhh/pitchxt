@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "pitchxt: pitch control, expected threat and a learned graph model for shot prediction from football tracking data"
+authors:
+  - family-names: Mahara
+    given-names: Ritesh
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Jamessshhh/pitchxt"

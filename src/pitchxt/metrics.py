@@ -33,7 +33,7 @@ def precision_at(score, label, fraction):
 
 def lift_at(score, label, fraction):
     """Precision in the top `fraction` divided by the base rate (how many times better than guessing)."""
-    s, y = _clean(score, label)
+    _s, y = _clean(score, label)
     return precision_at(score, label, fraction) / y.mean() if y.any() else np.nan
 
 

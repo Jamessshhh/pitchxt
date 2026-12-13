@@ -1,8 +1,18 @@
 import numpy as np
 import pandas as pd
 
-from pitchxt.metrics import (average_precision, bootstrap_stat, brier, brier_skill, calibration_table, lift_at,
-                             metric_summary, paired_stat_diff, precision_at, stratified_auc)
+from pitchxt.metrics import (
+    average_precision,
+    bootstrap_stat,
+    brier,
+    brier_skill,
+    calibration_table,
+    lift_at,
+    metric_summary,
+    paired_stat_diff,
+    precision_at,
+    stratified_auc,
+)
 
 
 def test_average_precision_precision_at_and_lift():
@@ -36,7 +46,7 @@ def test_block_bootstrap_intervals_and_paired_differences():
                           "good": label + rng.normal(0, 0.7, n), "bad": rng.normal(0, 1, n)})
     lo, hi = bootstrap_stat(table, "good", average_precision, n_boot=100)
     assert lo < average_precision(table["good"], label) < hi and lo > 0.2
-    d, dlo, dhi = paired_stat_diff(table, "good", "bad", average_precision, n_boot=100)
+    d, dlo, _dhi = paired_stat_diff(table, "good", "bad", average_precision, n_boot=100)
     assert d > 0.2 and dlo > 0
 
 

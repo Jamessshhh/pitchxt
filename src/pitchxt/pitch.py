@@ -1,6 +1,6 @@
 """Pitch drawing in StatsBomb coordinates (120 x 80, origin top-left)."""
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Circle
+from matplotlib.patches import Circle, Rectangle
 
 L, W = 120, 80
 
@@ -9,7 +9,7 @@ def draw_pitch(ax=None, line_color="#444", bg="white"):
     if ax is None:
         _, ax = plt.subplots(figsize=(9, 6))
     ax.set_facecolor(bg)
-    kw = dict(fill=False, ec=line_color, lw=1.5)
+    kw = {"fill": False, "ec": line_color, "lw": 1.5}
 
     # outline, halfway line, centre circle
     ax.add_patch(Rectangle((0, 0), L, W, **kw))
@@ -45,7 +45,7 @@ def draw_pitch_metres(ax=None, length=106.0, width=68.0, line_color="#444", bg="
     if ax is None:
         _, ax = plt.subplots(figsize=(10, 6.5))
     ax.set_facecolor(bg)
-    kw = dict(fill=False, ec=line_color, lw=1.5)
+    kw = {"fill": False, "ec": line_color, "lw": 1.5}
     hl, hw = length / 2, width / 2
 
     ax.add_patch(Rectangle((-hl, -hw), length, width, **kw))

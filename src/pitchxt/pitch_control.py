@@ -4,24 +4,23 @@ For every target location on the pitch we estimate the probability that the
 attacking team would control the ball if it arrived there, given where every
 player is and how they are moving.
 """
-import matplotlib.pyplot as plt
 import numpy as np
 
 from .pitch import draw_pitch_metres
 from .tracking import PITCH_LENGTH, PITCH_WIDTH, frame_players
 
-DEFAULT_PARAMS = dict(
-    max_player_speed=5.0,      # m/s
-    reaction_time=0.7,         # s before a player starts moving to the target
-    lookahead=None,            # s of extrapolation along current velocity; None = same as reaction_time
-    tti_sigma=0.45,            # s, uncertainty in time-to-intercept
-    lambda_att=4.3,            # control rate (1/s) once an attacker can reach the ball
-    kappa_def=1.0,             # defenders' rate = lambda_att * kappa_def
-    average_ball_speed=15.0,   # m/s
-    dt=0.04,                   # s, integration step
-    max_int_time=10.0,         # s
-    tol=0.01,                  # stop once this little probability is unassigned
-)
+DEFAULT_PARAMS = {
+    "max_player_speed": 5.0,      # m/s
+    "reaction_time": 0.7,         # s before a player starts moving to the target
+    "lookahead": None,            # s of extrapolation along current velocity; None = same as reaction_time
+    "tti_sigma": 0.45,            # s, uncertainty in time-to-intercept
+    "lambda_att": 4.3,            # control rate (1/s) once an attacker can reach the ball
+    "kappa_def": 1.0,             # defenders' rate = lambda_att * kappa_def
+    "average_ball_speed": 15.0,   # m/s
+    "dt": 0.04,                   # s, integration step
+    "max_int_time": 10.0,         # s
+    "tol": 0.01,                  # stop once this little probability is unassigned
+}
 
 
 def make_grid(nx=50, ny=32, length=PITCH_LENGTH, width=PITCH_WIDTH):
@@ -105,7 +104,7 @@ def pitch_control_frame(df, frame, attacking_team="home", nx=50, ny=32, params=N
 
 def plot_pitch_control(df, frame, attacking_team="home", nx=50, ny=32, ax=None, params=None):
     """Draw the pitch control surface with players, velocities and the ball."""
-    xs, ys, pc_a, _ = pitch_control_frame(df, frame, attacking_team, nx, ny, params)
+    _xs, _ys, pc_a, _ = pitch_control_frame(df, frame, attacking_team, nx, ny, params)
     ax = draw_pitch_metres(ax)
     ax.imshow(pc_a, origin="lower", cmap="bwr", vmin=0, vmax=1, alpha=0.6, zorder=0,
               extent=(-PITCH_LENGTH / 2, PITCH_LENGTH / 2, -PITCH_WIDTH / 2, PITCH_WIDTH / 2))

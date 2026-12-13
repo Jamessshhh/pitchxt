@@ -17,7 +17,14 @@ from pitchxt.features import feature_columns, geometry_features
 from pitchxt.folds import match_folds
 from pitchxt.gbm import cross_validate_gbm
 from pitchxt.gnn_data import build_graph_data, precompute_graph_data
-from pitchxt.validate import (TUNED_PARAMS, auc, bootstrap_auc, paired_bootstrap, precompute_tuned, run_validation)
+from pitchxt.validate import (
+    TUNED_PARAMS,
+    auc,
+    bootstrap_auc,
+    paired_bootstrap,
+    precompute_tuned,
+    run_validation,
+)
 
 PROC = Path("data/processed")
 HAND = ["share", "share_tuned", "share_voronoi", "ball_xt", "depth"]
@@ -59,6 +66,6 @@ if __name__ == "__main__":
             out = []
             for a, b in (("gnn", "gbm_geo"), ("gnn", "gbm_geo_hand"), ("gbm_geo", "share_tuned"), ("gbm_geo_hand", "share_tuned")):
                 d, lo, hi, _ = paired_bootstrap(table, a, b, n_boot=300)
-                out.append(dict(comparison=f"{display[a]}  vs  {display[b]}", auc_diff=d, ci_low=lo, ci_high=hi))
+                out.append({"comparison": f"{display[a]}  vs  {display[b]}", "auc_diff": d, "ci_low": lo, "ci_high": hi})
             print("\npaired differences (10 s):")
             print(pd.DataFrame(out).round(3).to_string(index=False))

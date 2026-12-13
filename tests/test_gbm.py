@@ -25,9 +25,9 @@ def _frames(n=5):
     players[:, 1, :3, 0] = [-10.0, -20.0, -30.0]         # away x; away attacks toward -x, so these are advanced
     players[:, 1, :3, 2] = -3.0                           # away forward speed 3 m/s
     ball = np.tile(np.array([[25.0, 4.0, 5.0, -1.0]], dtype=np.float32), (n, 1))
-    return dict(players=players, mask=mask, ball=ball, frames=np.arange(n) * 25, n_detected=np.full(n, 22),
-                y_home_5=np.zeros(n, bool), y_home_10=np.ones(n, bool), y_home_15=np.ones(n, bool),
-                y_away_5=np.zeros(n, bool), y_away_10=np.zeros(n, bool), y_away_15=np.zeros(n, bool))
+    return {"players": players, "mask": mask, "ball": ball, "frames": np.arange(n) * 25, "n_detected": np.full(n, 22),
+                "y_home_5": np.zeros(n, bool), "y_home_10": np.ones(n, bool), "y_home_15": np.ones(n, bool),
+                "y_away_5": np.zeros(n, bool), "y_away_10": np.zeros(n, bool), "y_away_15": np.zeros(n, bool)}
 
 
 def test_geometry_features_are_in_each_teams_own_attacking_direction():

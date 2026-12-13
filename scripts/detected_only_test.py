@@ -14,10 +14,26 @@ import torch
 from pitchxt import fit_xt
 from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
-from pitchxt.external import (BLOCK_FRAMES, detection_bins, external_labelled_table, paired_external,
-                              precompute_external)
-from pitchxt.gnn import PitchGAT, _stack, make_rows, predict, prediction_table, train_model
-from pitchxt.gnn_data import build_graph_data, build_graph_data_sc, precompute_graph_data
+from pitchxt.external import (
+    BLOCK_FRAMES,
+    detection_bins,
+    external_labelled_table,
+    paired_external,
+    precompute_external,
+)
+from pitchxt.gnn import (
+    PitchGAT,
+    _stack,
+    make_rows,
+    predict,
+    prediction_table,
+    train_model,
+)
+from pitchxt.gnn_data import (
+    build_graph_data,
+    build_graph_data_sc,
+    precompute_graph_data,
+)
 from pitchxt.skillcorner import downloaded_skillcorner
 from pitchxt.validate import TUNED_PARAMS, _summarise, paired_bootstrap
 
@@ -70,7 +86,7 @@ if __name__ == "__main__":             # required: data building uses worker pro
                                 ("gnn_dropout", "depth", "Graph network (dropout) vs team depth"),
                                 ("gnn_dropout", "gnn", "Graph network (dropout) vs graph network")):
                 d, lo, hi, _ = paired_bootstrap(table, a, b, n_boot=500, block_frames=BLOCK_FRAMES)
-                rows_.append(dict(comparison=label, auc_diff=d, ci_low=lo, ci_high=hi))
+                rows_.append({"comparison": label, "auc_diff": d, "ci_low": lo, "ci_high": hi})
             print(pd.DataFrame(rows_).round(3).to_string(index=False))
             print("\nAUC by how many players were actually detected:")
             print(detection_bins(table).round(3).to_string(index=False))

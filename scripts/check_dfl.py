@@ -9,8 +9,12 @@ import numpy as np
 
 from pitchxt.dfl import FPS, load_dfl_match
 from pitchxt.pitch_control import plot_pitch_control
-from pitchxt.tracking import (add_velocities, home_attacks_right_first_half, player_ids,
-                              to_single_direction)
+from pitchxt.tracking import (
+    add_velocities,
+    home_attacks_right_first_half,
+    player_ids,
+    to_single_direction,
+)
 
 match_id = sys.argv[1] if len(sys.argv) > 1 else "J03WPY"
 tracking, shots = load_dfl_match(match_id)

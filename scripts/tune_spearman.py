@@ -7,7 +7,13 @@ import pandas as pd
 from pitchxt import fit_xt
 from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
-from pitchxt.tune import build_cache, cross_validate, pooled_auc, run_search, sample_trials
+from pitchxt.tune import (
+    build_cache,
+    cross_validate,
+    pooled_auc,
+    run_search,
+    sample_trials,
+)
 
 if __name__ == "__main__":             # required: the search uses worker processes
     n_trials = int(sys.argv[1]) if len(sys.argv) > 1 else 40

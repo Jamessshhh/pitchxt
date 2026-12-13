@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from pitchxt import fit_xt, xt_lookup, add_xt
+from pitchxt import add_xt, fit_xt, xt_lookup
 
 
 def _synthetic(n=20000, seed=0):

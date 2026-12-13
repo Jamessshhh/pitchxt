@@ -1,8 +1,15 @@
 import numpy as np
 import pandas as pd
 
-from pitchxt.gnn_data import (HORIZONS, MAX_PER_TEAM, _ball_arrays, _team_arrays, build_from_tracking,
-                              sample_positions, shot_labels)
+from pitchxt.gnn_data import (
+    HORIZONS,
+    MAX_PER_TEAM,
+    _ball_arrays,
+    _team_arrays,
+    build_from_tracking,
+    sample_positions,
+    shot_labels,
+)
 
 
 def _tracking(n=60, alive_until=None):
@@ -58,7 +65,6 @@ def test_build_from_tracking_returns_aligned_arrays():
     n = len(d["frames"])
     assert n == 10 and d["players"].shape == (n, 2, MAX_PER_TEAM, 4) and d["mask"].shape == (n, 2, MAX_PER_TEAM)
     assert d["ball"].shape == (n, 4) and d["n_detected"].tolist() == [22] * n
-    h = int(5 * 25)
     assert d["y_home_5"][d["frames"] == 1000][0]                 # shot at 1060 is within 5 s (125 frames) of 1000
     assert not d["y_away_5"][d["frames"] == 1090][0]             # a shot at the same frame is not "in the future"
-    assert set(f"y_home_{h_}" for h_ in HORIZONS) <= set(d)
+    assert {f"y_home_{h_}" for h_ in HORIZONS} <= set(d)

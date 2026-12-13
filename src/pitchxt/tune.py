@@ -7,7 +7,7 @@ held-out ones, so the reported improvement never uses the matches it is tested o
 """
 import os
 import pickle
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -74,8 +74,8 @@ def build_cache(game_id, step=75, horizon_s=10, refresh=False):
         s = shots.loc[shots["team"] == team, "start_frame"].to_numpy()
         return ((s[None, :] > frames[:, None]) & (s[None, :] <= frames[:, None] + h)).any(axis=1)
 
-    cache = dict(game=str(game_id), frames=frames, home=home, away=away, ball=np.array(ball),
-                 y_home=label("home"), y_away=label("away"))
+    cache = {"game": str(game_id), "frames": frames, "home": home, "away": away, "ball": np.array(ball),
+                 "y_home": label("home"), "y_away": label("away")}
     with open(path, "wb") as fh:
         pickle.dump(cache, fh)
     return cache
@@ -111,10 +111,8 @@ def run_search(caches, xt_grid, trials, nx=25, ny=16, workers=None):
     results = [None] * len(trials)
     with ProcessPoolExecutor(max_workers=workers, initializer=_init, initargs=(caches, xt_grid, nx, ny)) as ex:
         futures = {ex.submit(_score_trial, t): i for i, t in enumerate(trials)}
-        done = 0
-        for fut in futures:
+        for done, fut in enumerate(as_completed(futures), start=1):
             results[futures[fut]] = fut.result()
-            done += 1
             print(f"  trial {done}/{len(trials)} done", flush=True)
     return results
 
@@ -158,15 +156,15 @@ def cross_validate(trial_shares, caches, k=3, seed=0, n_boot=1000):
     order = np.random.default_rng(seed).permutation(n_m)
     folds = [sorted(order[i::k].tolist()) for i in range(k)]
     rows = []
-    held = dict(default=[], tuned=[], label=[], block=[])
+    held = {"default": [], "tuned": [], "label": [], "block": []}
     for fi, test in enumerate(folds):
         train = [m for m in range(n_m) if m not in test]
         train_auc = [pooled_auc(ts, caches, train) for ts in trial_shares]
         best = int(np.nanargmax(train_auc))
-        rows.append(dict(fold=fi, test_matches=",".join(caches[m]["game"] for m in test), best_trial=best,
-                         train_default=train_auc[0], train_best=train_auc[best],
-                         test_default=pooled_auc(trial_shares[0], caches, test),
-                         test_tuned=pooled_auc(trial_shares[best], caches, test)))
+        rows.append({"fold": fi, "test_matches": ",".join(caches[m]["game"] for m in test), "best_trial": best,
+                         "train_default": train_auc[0], "train_best": train_auc[best],
+                         "test_default": pooled_auc(trial_shares[0], caches, test),
+                         "test_tuned": pooled_auc(trial_shares[best], caches, test)})
         for m in test:
             sd, lb, fr = _match_arrays(caches[m], trial_shares[0][m])
             st, _, _ = _match_arrays(caches[m], trial_shares[best][m])
@@ -176,8 +174,8 @@ def cross_validate(trial_shares, caches, k=3, seed=0, n_boot=1000):
             held["block"].append(m * 1_000_000 + fr // (60 * FPS))
     held = {k_: np.concatenate(v) for k_, v in held.items()}
     diff, lo, hi = paired_auc_diff(held["tuned"], held["default"], held["label"], held["block"], n_boot)
-    summary = dict(auc_default=auc(held["default"], held["label"]), auc_tuned=auc(held["tuned"], held["label"]),
-                   diff=diff, ci_low=lo, ci_high=hi)
+    summary = {"auc_default": auc(held["default"], held["label"]), "auc_tuned": auc(held["tuned"], held["label"]),
+                   "diff": diff, "ci_low": lo, "ci_high": hi}
     return pd.DataFrame(rows), summary
 
 

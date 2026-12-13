@@ -2,14 +2,20 @@
 python scripts/check_baselines.py [LOOKAHEAD] [REACTION_DELAY]      (defaults: 5.0 0.3)"""
 import sys
 
-import numpy as np
 import pandas as pd
 
 from pitchxt import fit_xt
 from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
-from pitchxt.tune import (BASELINE_NAMES, baseline_scores, build_cache, grid_trials_for, paired_auc_diff,
-                          run_search, stack_rows)
+from pitchxt.tune import (
+    BASELINE_NAMES,
+    baseline_scores,
+    build_cache,
+    grid_trials_for,
+    paired_auc_diff,
+    run_search,
+    stack_rows,
+)
 from pitchxt.validate import auc
 
 if __name__ == "__main__":             # required: the search uses worker processes

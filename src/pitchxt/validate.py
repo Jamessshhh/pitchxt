@@ -78,8 +78,8 @@ def frame_table(game_id, xt_grid, step=25, nx=33, ny=21, refresh=False):
         bx, by = df.loc[f, "ball_x"], df.loc[f, "ball_y"]
         vor = voronoi_share(df, f, xt_grid, nx, ny)
         for team, share, v in (("home", r["threat_share"], vor), ("away", 1 - r["threat_share"], 1 - vor)):
-            rows.append(dict(game=str(game_id), frame=f, period=df.loc[f, "period"], team=team,
-                             share=share, share_voronoi=v, ball_xt=_ball_xt(xt_grid, bx, by, team)))
+            rows.append({"game": str(game_id), "frame": f, "period": df.loc[f, "period"], "team": team,
+                             "share": share, "share_voronoi": v, "ball_xt": _ball_xt(xt_grid, bx, by, team)})
     out = pd.DataFrame(rows)
     out.to_parquet(path, index=False)
     return out
@@ -115,7 +115,7 @@ def tuned_table(game_id, xt_grid, params, step=25, nx=33, ny=21, refresh=False):
         ax = float(away[:, 0].mean()) if len(away) else 0.0
         d = hx + ax          # home depth (mean x) minus away depth (mean of -x)
         for team, share, depth in (("home", r["threat_share"], d), ("away", 1 - r["threat_share"], -d)):
-            rows.append(dict(game=str(game_id), frame=f, team=team, share_tuned=share, depth=depth))
+            rows.append({"game": str(game_id), "frame": f, "team": team, "share_tuned": share, "depth": depth})
     out = pd.DataFrame(rows)
     out.to_parquet(path, index=False)
     return out

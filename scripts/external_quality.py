@@ -2,7 +2,11 @@
 Uses the cached tables from external_test.py: python scripts/external_quality.py"""
 from pitchxt import fit_xt
 from pitchxt.data import load_actions
-from pitchxt.external import detection_bins, external_labelled_table, paired_by_detection
+from pitchxt.external import (
+    detection_bins,
+    external_labelled_table,
+    paired_by_detection,
+)
 from pitchxt.skillcorner import downloaded_skillcorner
 from pitchxt.validate import TUNED_PARAMS
 

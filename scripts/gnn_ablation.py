@@ -11,7 +11,14 @@ from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
 from pitchxt.gnn import cross_validate_gnn
 from pitchxt.gnn_data import build_graph_data, precompute_graph_data
-from pitchxt.validate import TUNED_PARAMS, auc, bootstrap_auc, paired_bootstrap, precompute_tuned, run_validation
+from pitchxt.validate import (
+    TUNED_PARAMS,
+    auc,
+    bootstrap_auc,
+    paired_bootstrap,
+    precompute_tuned,
+    run_validation,
+)
 
 VARIANTS = {
     "gnn_full": ("graph network, full input", ()),
@@ -51,6 +58,6 @@ if __name__ == "__main__":             # required: data building uses worker pro
     out = []
     for a, b in pairs:
         d, lo, hi, _ = paired_bootstrap(table, a, b, n_boot=500)
-        out.append(dict(comparison=f"{names[a]}  vs  {names[b]}", auc_diff=d, ci_low=lo, ci_high=hi))
+        out.append({"comparison": f"{names[a]}  vs  {names[b]}", "auc_diff": d, "ci_low": lo, "ci_high": hi})
     print("\npaired differences (10 s):")
     print(pd.DataFrame(out).round(3).to_string(index=False))

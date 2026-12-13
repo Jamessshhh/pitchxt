@@ -87,12 +87,12 @@ def load_dfl_match(match_id, data_dir=DFL_DIR):
         if e.event_type.name != "SHOT":
             continue
         c = e.coordinates
-        rows.append(dict(
-            team="home" if e.team.ground == Ground.HOME else "away",
-            period=e.period.id,
-            seconds=e.timestamp.total_seconds(),
-            result=getattr(e.result, "name", str(e.result)),
-            ev_x=(c.x - 0.5) * length if c is not None else np.nan,
-            ev_y=-(c.y - 0.5) * width if c is not None else np.nan,
-        ))
+        rows.append({
+            "team": "home" if e.team.ground == Ground.HOME else "away",
+            "period": e.period.id,
+            "seconds": e.timestamp.total_seconds(),
+            "result": getattr(e.result, "name", str(e.result)),
+            "ev_x": (c.x - 0.5) * length if c is not None else np.nan,
+            "ev_y": -(c.y - 0.5) * width if c is not None else np.nan,
+        })
     return tracking, _shots_to_frames(rows, tracking)

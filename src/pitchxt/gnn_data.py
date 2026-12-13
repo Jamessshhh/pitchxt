@@ -47,7 +47,7 @@ def _team_arrays(df, team, pos, max_players=MAX_PER_TEAM):
 def _ball_arrays(df, pos, fps):
     """(n, 4) ball x, y, vx, vy (velocity from a +-0.2 s difference, zero where unknown)."""
     bx, by = df["ball_x"].to_numpy(), df["ball_y"].to_numpy()
-    k = max(1, int(round(0.2 * fps)))
+    k = max(1, round(0.2 * fps))
     lo, hi = np.clip(pos - k, 0, len(df) - 1), np.clip(pos + k, 0, len(df) - 1)
     dt = np.maximum(hi - lo, 1) / fps
     vx, vy = np.nan_to_num((bx[hi] - bx[lo]) / dt), np.nan_to_num((by[hi] - by[lo]) / dt)
@@ -63,15 +63,15 @@ def shot_labels(frames, shot_frames, horizon_frames):
 
 def build_from_tracking(df, shots, fps, step_s=1.0):
     """df: a tracking table prepared like the rest of pitchxt (velocities added, direction normalised)."""
-    step = max(1, int(round(fps * step_s)))
+    step = max(1, round(fps * step_s))
     pos = sample_positions(df, step)
     frames = df.index.to_numpy()[pos].astype(np.int64)
     home, hm = _team_arrays(df, "home", pos)
     away, am = _team_arrays(df, "away", pos)
-    out = dict(frames=frames, players=np.stack([home, away], axis=1), mask=np.stack([hm, am], axis=1),
-               ball=_ball_arrays(df, pos, fps), period=df["period"].to_numpy()[pos].astype(np.int8),
-               n_detected=(df["n_detected"].to_numpy()[pos] if "n_detected" in df
-                           else np.full(len(pos), 22)).astype(np.int16))
+    out = {"frames": frames, "players": np.stack([home, away], axis=1), "mask": np.stack([hm, am], axis=1),
+               "ball": _ball_arrays(df, pos, fps), "period": df["period"].to_numpy()[pos].astype(np.int8),
+               "n_detected": (df["n_detected"].to_numpy()[pos] if "n_detected" in df
+                           else np.full(len(pos), 22)).astype(np.int16)}
     for team in ("home", "away"):
         s = shots.loc[shots["team"] == team, "start_frame"].to_numpy()
         for h in HORIZONS:

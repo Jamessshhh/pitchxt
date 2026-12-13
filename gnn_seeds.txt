@@ -1,0 +1,133 @@
+
+##### seed 1
+fold 0: train on ['1', '2', 'J03WMX', 'J03WN1', 'J03WOH', 'J03WR9'], test on ['J03WPY', 'J03WQQ', 'J03WOY']
+    {'epoch': 1, 'train_loss': 0.1741, 'eval_auc': np.float64(0.8575)}
+    {'epoch': 2, 'train_loss': 0.0996, 'eval_auc': np.float64(0.8644)}
+    {'epoch': 3, 'train_loss': 0.0955, 'eval_auc': np.float64(0.8885)}
+    {'epoch': 4, 'train_loss': 0.0949, 'eval_auc': np.float64(0.8912)}
+    {'epoch': 5, 'train_loss': 0.0932, 'eval_auc': np.float64(0.8929)}
+    {'epoch': 6, 'train_loss': 0.0915, 'eval_auc': np.float64(0.8967)}
+    {'epoch': 7, 'train_loss': 0.091, 'eval_auc': np.float64(0.8973)}
+    {'epoch': 8, 'train_loss': 0.0893, 'eval_auc': np.float64(0.8972)}
+    {'epoch': 9, 'train_loss': 0.0882, 'eval_auc': np.float64(0.898)}
+    {'epoch': 10, 'train_loss': 0.0865, 'eval_auc': np.float64(0.8977)}
+    {'epoch': 11, 'train_loss': 0.0853, 'eval_auc': np.float64(0.9012)}
+    {'epoch': 12, 'train_loss': 0.084, 'eval_auc': np.float64(0.9008)}
+fold 1: train on ['2', 'J03WMX', 'J03WPY', 'J03WQQ', 'J03WOY', 'J03WR9'], test on ['1', 'J03WN1', 'J03WOH']
+    {'epoch': 1, 'train_loss': 0.1653, 'eval_auc': np.float64(0.8668)}
+    {'epoch': 2, 'train_loss': 0.1039, 'eval_auc': np.float64(0.8774)}
+    {'epoch': 3, 'train_loss': 0.0995, 'eval_auc': np.float64(0.8736)}
+    {'epoch': 4, 'train_loss': 0.0981, 'eval_auc': np.float64(0.8761)}
+    {'epoch': 5, 'train_loss': 0.0962, 'eval_auc': np.float64(0.8896)}
+    {'epoch': 6, 'train_loss': 0.0953, 'eval_auc': np.float64(0.8923)}
+    {'epoch': 7, 'train_loss': 0.0929, 'eval_auc': np.float64(0.8902)}
+    {'epoch': 8, 'train_loss': 0.0913, 'eval_auc': np.float64(0.8912)}
+    {'epoch': 9, 'train_loss': 0.0899, 'eval_auc': np.float64(0.8897)}
+    {'epoch': 10, 'train_loss': 0.0873, 'eval_auc': np.float64(0.8942)}
+    {'epoch': 11, 'train_loss': 0.0863, 'eval_auc': np.float64(0.8932)}
+    {'epoch': 12, 'train_loss': 0.0854, 'eval_auc': np.float64(0.8933)}
+fold 2: train on ['1', 'J03WN1', 'J03WPY', 'J03WOH', 'J03WQQ', 'J03WOY'], test on ['2', 'J03WMX', 'J03WR9']
+    {'epoch': 1, 'train_loss': 0.2225, 'eval_auc': np.float64(0.8847)}
+    {'epoch': 2, 'train_loss': 0.1119, 'eval_auc': np.float64(0.9064)}
+    {'epoch': 3, 'train_loss': 0.1075, 'eval_auc': np.float64(0.917)}
+    {'epoch': 4, 'train_loss': 0.1047, 'eval_auc': np.float64(0.9091)}
+    {'epoch': 5, 'train_loss': 0.1052, 'eval_auc': np.float64(0.9205)}
+    {'epoch': 6, 'train_loss': 0.1026, 'eval_auc': np.float64(0.9222)}
+    {'epoch': 7, 'train_loss': 0.1017, 'eval_auc': np.float64(0.9238)}
+    {'epoch': 8, 'train_loss': 0.1003, 'eval_auc': np.float64(0.9181)}
+    {'epoch': 9, 'train_loss': 0.0986, 'eval_auc': np.float64(0.9211)}
+    {'epoch': 10, 'train_loss': 0.0965, 'eval_auc': np.float64(0.9218)}
+    {'epoch': 11, 'train_loss': 0.0954, 'eval_auc': np.float64(0.9222)}
+    {'epoch': 12, 'train_loss': 0.0946, 'eval_auc': np.float64(0.9209)}
+
+##### seed 2
+fold 0: train on ['1', '2', 'J03WMX', 'J03WN1', 'J03WOH', 'J03WR9'], test on ['J03WPY', 'J03WQQ', 'J03WOY']
+    {'epoch': 1, 'train_loss': 0.1646, 'eval_auc': np.float64(0.8638)}
+    {'epoch': 2, 'train_loss': 0.0989, 'eval_auc': np.float64(0.8785)}
+    {'epoch': 3, 'train_loss': 0.0964, 'eval_auc': np.float64(0.8782)}
+    {'epoch': 4, 'train_loss': 0.0967, 'eval_auc': np.float64(0.8878)}
+    {'epoch': 5, 'train_loss': 0.093, 'eval_auc': np.float64(0.893)}
+    {'epoch': 6, 'train_loss': 0.0925, 'eval_auc': np.float64(0.8906)}
+    {'epoch': 7, 'train_loss': 0.0902, 'eval_auc': np.float64(0.8943)}
+    {'epoch': 8, 'train_loss': 0.0889, 'eval_auc': np.float64(0.8975)}
+    {'epoch': 9, 'train_loss': 0.0885, 'eval_auc': np.float64(0.8979)}
+    {'epoch': 10, 'train_loss': 0.0864, 'eval_auc': np.float64(0.8968)}
+    {'epoch': 11, 'train_loss': 0.0849, 'eval_auc': np.float64(0.8988)}
+    {'epoch': 12, 'train_loss': 0.0841, 'eval_auc': np.float64(0.8985)}
+fold 1: train on ['2', 'J03WMX', 'J03WPY', 'J03WQQ', 'J03WOY', 'J03WR9'], test on ['1', 'J03WN1', 'J03WOH']
+    {'epoch': 1, 'train_loss': 0.2155, 'eval_auc': np.float64(0.8557)}
+    {'epoch': 2, 'train_loss': 0.1016, 'eval_auc': np.float64(0.8723)}
+    {'epoch': 3, 'train_loss': 0.0975, 'eval_auc': np.float64(0.8855)}
+    {'epoch': 4, 'train_loss': 0.0966, 'eval_auc': np.float64(0.8889)}
+    {'epoch': 5, 'train_loss': 0.0942, 'eval_auc': np.float64(0.8911)}
+    {'epoch': 6, 'train_loss': 0.0931, 'eval_auc': np.float64(0.8918)}
+    {'epoch': 7, 'train_loss': 0.0923, 'eval_auc': np.float64(0.8925)}
+    {'epoch': 8, 'train_loss': 0.0906, 'eval_auc': np.float64(0.893)}
+    {'epoch': 9, 'train_loss': 0.0883, 'eval_auc': np.float64(0.8933)}
+    {'epoch': 10, 'train_loss': 0.0877, 'eval_auc': np.float64(0.8954)}
+    {'epoch': 11, 'train_loss': 0.0862, 'eval_auc': np.float64(0.8942)}
+    {'epoch': 12, 'train_loss': 0.0853, 'eval_auc': np.float64(0.8939)}
+fold 2: train on ['1', 'J03WN1', 'J03WPY', 'J03WOH', 'J03WQQ', 'J03WOY'], test on ['2', 'J03WMX', 'J03WR9']
+    {'epoch': 1, 'train_loss': 0.1999, 'eval_auc': np.float64(0.885)}
+    {'epoch': 2, 'train_loss': 0.1104, 'eval_auc': np.float64(0.9064)}
+    {'epoch': 3, 'train_loss': 0.1074, 'eval_auc': np.float64(0.9107)}
+    {'epoch': 4, 'train_loss': 0.1063, 'eval_auc': np.float64(0.9132)}
+    {'epoch': 5, 'train_loss': 0.1041, 'eval_auc': np.float64(0.9177)}
+    {'epoch': 6, 'train_loss': 0.1032, 'eval_auc': np.float64(0.9175)}
+    {'epoch': 7, 'train_loss': 0.1017, 'eval_auc': np.float64(0.9195)}
+    {'epoch': 8, 'train_loss': 0.0997, 'eval_auc': np.float64(0.9235)}
+    {'epoch': 9, 'train_loss': 0.0979, 'eval_auc': np.float64(0.9163)}
+    {'epoch': 10, 'train_loss': 0.0978, 'eval_auc': np.float64(0.924)}
+    {'epoch': 11, 'train_loss': 0.0966, 'eval_auc': np.float64(0.9211)}
+    {'epoch': 12, 'train_loss': 0.0948, 'eval_auc': np.float64(0.9205)}
+
+##### seed 3
+fold 0: train on ['1', '2', 'J03WMX', 'J03WN1', 'J03WOH', 'J03WR9'], test on ['J03WPY', 'J03WQQ', 'J03WOY']
+    {'epoch': 1, 'train_loss': 0.2138, 'eval_auc': np.float64(0.8654)}
+    {'epoch': 2, 'train_loss': 0.0999, 'eval_auc': np.float64(0.88)}
+    {'epoch': 3, 'train_loss': 0.0974, 'eval_auc': np.float64(0.8881)}
+    {'epoch': 4, 'train_loss': 0.094, 'eval_auc': np.float64(0.8917)}
+    {'epoch': 5, 'train_loss': 0.0926, 'eval_auc': np.float64(0.8945)}
+    {'epoch': 6, 'train_loss': 0.0925, 'eval_auc': np.float64(0.8951)}
+    {'epoch': 7, 'train_loss': 0.0903, 'eval_auc': np.float64(0.8966)}
+    {'epoch': 8, 'train_loss': 0.0886, 'eval_auc': np.float64(0.8952)}
+    {'epoch': 9, 'train_loss': 0.0878, 'eval_auc': np.float64(0.8949)}
+    {'epoch': 10, 'train_loss': 0.0868, 'eval_auc': np.float64(0.8984)}
+    {'epoch': 11, 'train_loss': 0.0851, 'eval_auc': np.float64(0.899)}
+    {'epoch': 12, 'train_loss': 0.0841, 'eval_auc': np.float64(0.8992)}
+fold 1: train on ['2', 'J03WMX', 'J03WPY', 'J03WQQ', 'J03WOY', 'J03WR9'], test on ['1', 'J03WN1', 'J03WOH']
+    {'epoch': 1, 'train_loss': 0.1877, 'eval_auc': np.float64(0.8675)}
+    {'epoch': 2, 'train_loss': 0.1022, 'eval_auc': np.float64(0.8714)}
+    {'epoch': 3, 'train_loss': 0.0983, 'eval_auc': np.float64(0.8844)}
+    {'epoch': 4, 'train_loss': 0.0976, 'eval_auc': np.float64(0.885)}
+    {'epoch': 5, 'train_loss': 0.0979, 'eval_auc': np.float64(0.8684)}
+    {'epoch': 6, 'train_loss': 0.0943, 'eval_auc': np.float64(0.8816)}
+    {'epoch': 7, 'train_loss': 0.0932, 'eval_auc': np.float64(0.8871)}
+    {'epoch': 8, 'train_loss': 0.0923, 'eval_auc': np.float64(0.8865)}
+    {'epoch': 9, 'train_loss': 0.0906, 'eval_auc': np.float64(0.8883)}
+    {'epoch': 10, 'train_loss': 0.0892, 'eval_auc': np.float64(0.89)}
+    {'epoch': 11, 'train_loss': 0.0881, 'eval_auc': np.float64(0.8899)}
+    {'epoch': 12, 'train_loss': 0.0869, 'eval_auc': np.float64(0.8902)}
+fold 2: train on ['1', 'J03WN1', 'J03WPY', 'J03WOH', 'J03WQQ', 'J03WOY'], test on ['2', 'J03WMX', 'J03WR9']
+    {'epoch': 1, 'train_loss': 0.1977, 'eval_auc': np.float64(0.8992)}
+    {'epoch': 2, 'train_loss': 0.109, 'eval_auc': np.float64(0.9065)}
+    {'epoch': 3, 'train_loss': 0.1079, 'eval_auc': np.float64(0.9127)}
+    {'epoch': 4, 'train_loss': 0.1066, 'eval_auc': np.float64(0.9172)}
+    {'epoch': 5, 'train_loss': 0.1043, 'eval_auc': np.float64(0.9217)}
+    {'epoch': 6, 'train_loss': 0.1033, 'eval_auc': np.float64(0.9224)}
+    {'epoch': 7, 'train_loss': 0.1012, 'eval_auc': np.float64(0.9218)}
+    {'epoch': 8, 'train_loss': 0.1002, 'eval_auc': np.float64(0.9241)}
+    {'epoch': 9, 'train_loss': 0.0983, 'eval_auc': np.float64(0.9232)}
+    {'epoch': 10, 'train_loss': 0.0972, 'eval_auc': np.float64(0.9212)}
+    {'epoch': 11, 'train_loss': 0.0956, 'eval_auc': np.float64(0.9227)}
+    {'epoch': 12, 'train_loss': 0.0938, 'eval_auc': np.float64(0.9227)}
+
+=== shot within 10 s, 57976 frames, 1712 positive; look-ahead model: 0.8675 ===
+run    auc  ci_low  ci_high  vs_lookahead  vs_lo  vs_hi
+ s0 0.8998  0.8866   0.9118        0.0323 0.0235 0.0397
+ s1 0.9046  0.8921   0.9153        0.0371 0.0283 0.0451
+ s2 0.9028  0.8904   0.9142        0.0353 0.0267 0.0432
+ s3 0.9027  0.8904   0.9135        0.0352 0.0258 0.0432
+ens 0.9041  0.8914   0.9153        0.0366 0.0277 0.0438
+
+across 4 seeds: mean 0.9025, sd 0.0020, min 0.8998, max 0.9046

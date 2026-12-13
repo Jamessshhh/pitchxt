@@ -4,8 +4,13 @@ from pitchxt import fit_xt
 from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
 from pitchxt.matches import load_shots
-from pitchxt.validate import (TUNED_PARAMS, paired_summary, precompute_tuned, run_validation,
-                              summary_by_source)
+from pitchxt.validate import (
+    TUNED_PARAMS,
+    paired_summary,
+    precompute_tuned,
+    run_validation,
+    summary_by_source,
+)
 
 if __name__ == "__main__":             # required: the precompute step uses worker processes
     grid = fit_xt(load_actions(43, 106))

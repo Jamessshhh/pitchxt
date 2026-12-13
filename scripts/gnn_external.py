@@ -9,10 +9,19 @@ import torch
 from pitchxt import fit_xt
 from pitchxt.data import load_actions
 from pitchxt.dfl import downloaded_matches
-from pitchxt.external import (BLOCK_FRAMES, detection_bins, external_labelled_table, paired_external,
-                              precompute_external)
+from pitchxt.external import (
+    BLOCK_FRAMES,
+    detection_bins,
+    external_labelled_table,
+    paired_external,
+    precompute_external,
+)
 from pitchxt.gnn import _stack, make_rows, predict, prediction_table, train_model
-from pitchxt.gnn_data import build_graph_data, build_graph_data_sc, precompute_graph_data
+from pitchxt.gnn_data import (
+    build_graph_data,
+    build_graph_data_sc,
+    precompute_graph_data,
+)
 from pitchxt.skillcorner import downloaded_skillcorner
 from pitchxt.validate import TUNED_PARAMS, _summarise
 

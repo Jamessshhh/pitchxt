@@ -82,15 +82,6 @@ def add_velocities(df, smooth=5, max_speed=12.0):
     return pd.concat([df, pd.DataFrame(new, index=df.index)], axis=1)
 
 
-def to_single_direction(df):
-    """Flip the second half so the home team always attacks toward +x."""
-    out = df.copy()
-    cols = [c for c in out.columns if _COORD_COL.search(c)]
-    second = out["period"] == 2
-    out.loc[second, cols] = -out.loc[second, cols]
-    return out
-
-
 def frame_players(df, frame, team):
     """Positions and velocities of one team at one frame, as an (n, 4) array
     with columns x, y, vx, vy. Players off the pitch / without data are dropped."""

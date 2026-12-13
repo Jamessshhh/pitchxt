@@ -38,11 +38,11 @@ def frame_value(df, frame, xt_grid, nx=50, ny=32, params=None):
     xt_a = xt_on_control_grid(xt_grid, xs, ys, "away")
     val_h, val_a = pc_h * xt_h, pc_a * xt_a
     vh, va = val_h.mean(), val_a.mean()
-    return dict(
-        xs=xs, ys=ys, pc_home=pc_h, pc_away=pc_a, value_map_home=val_h, value_map_away=val_a,
-        value_home=vh, value_away=va,
-        threat_share=vh / (vh + va) if (vh + va) > 0 else np.nan,
-    )
+    return {
+        "xs": xs, "ys": ys, "pc_home": pc_h, "pc_away": pc_a, "value_map_home": val_h, "value_map_away": val_a,
+        "value_home": vh, "value_away": va,
+        "threat_share": vh / (vh + va) if (vh + va) > 0 else np.nan,
+    }
 
 
 def value_series(df, xt_grid, frames, nx=33, ny=21, params=None):

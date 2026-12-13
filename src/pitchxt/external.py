@@ -7,12 +7,18 @@ open data (10 fps broadcast tracking), so shot windows and bootstrap blocks are 
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from .skillcorner import FPS, SC_DIR, load_skillcorner_match, load_skillcorner_shots
 from .tracking import add_velocities, frame_players, to_single_direction
-from .validate import _ball_xt, _summarise, auc, label_frames, paired_bootstrap, paired_summary
+from .validate import (
+    _ball_xt,
+    _summarise,
+    auc,
+    label_frames,
+    paired_bootstrap,
+    paired_summary,
+)
 from .value import frame_value, voronoi_share
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,7 +41,7 @@ def external_table(match_id, xt_grid, params, step_s=1.0, nx=33, ny=21, data_dir
 
     raw, _ = load_skillcorner_match(match_id, data_dir, detected_only=detected_only)
     df = to_single_direction(add_velocities(raw))
-    step = max(1, int(round(FPS * step_s)))
+    step = max(1, round(FPS * step_s))
     alive, n_det = df["ball_alive"].to_numpy(), df["n_detected"].to_numpy()
     rows = []
     for pos in range(0, len(df), step):
@@ -54,9 +60,9 @@ def external_table(match_id, xt_grid, params, step_s=1.0, nx=33, ny=21, data_dir
         for team, sp, st, v, depth in (
                 ("home", r_pub["threat_share"], r_tun["threat_share"], vor, d),
                 ("away", 1 - r_pub["threat_share"], 1 - r_tun["threat_share"], 1 - vor, -d)):
-            rows.append(dict(game=str(match_id), frame=f, period=df.at[f, "period"], team=team,
-                             share=sp, share_tuned=st, share_voronoi=v, depth=depth,
-                             ball_xt=_ball_xt(xt_grid, bx, by, team), n_detected=int(n_det[pos])))
+            rows.append({"game": str(match_id), "frame": f, "period": df.at[f, "period"], "team": team,
+                             "share": sp, "share_tuned": st, "share_voronoi": v, "depth": depth,
+                             "ball_xt": _ball_xt(xt_grid, bx, by, team), "n_detected": int(n_det[pos])})
     out = pd.DataFrame(rows)
     out.to_parquet(path, index=False)
     return out
@@ -127,7 +133,7 @@ def paired_by_detection(table, thresholds=(12, 16), n_boot=500):
         for a, b, name in (("share_tuned", "share", "look-ahead vs published"),
                            ("share_tuned", "depth", "look-ahead vs team depth")):
             d, lo, hi, _ = paired_bootstrap(sub, a, b, n_boot=n_boot, block_frames=BLOCK_FRAMES)
-            rows.append(dict(min_detected=k, comparison=name, frames=len(sub), auc_diff=d, ci_low=lo, ci_high=hi))
+            rows.append({"min_detected": k, "comparison": name, "frames": len(sub), "auc_diff": d, "ci_low": lo, "ci_high": hi})
     return pd.DataFrame(rows)
 
 def well_tracked_report(table, thresholds=(16, 20), n_boot=500):
@@ -141,12 +147,12 @@ def well_tracked_report(table, thresholds=(16, 20), n_boot=500):
     aucs, paired = [], []
     for k in thresholds:
         sub = table[table["n_detected"] >= k]
-        row = dict(min_detected=k, frames=len(sub), positive=int(sub["label"].sum()))
+        row = {"min_detected": k, "frames": len(sub), "positive": int(sub["label"].sum())}
         row.update({name: auc(sub[col], sub["label"]) for col, name in names if col in sub.columns})
         aucs.append(row)
         for a, b, label in pairs:
             d, lo, hi, _ = paired_bootstrap(sub, a, b, n_boot=n_boot, block_frames=BLOCK_FRAMES)
-            paired.append(dict(min_detected=k, comparison=label, auc_diff=d, ci_low=lo, ci_high=hi))
+            paired.append({"min_detected": k, "comparison": label, "auc_diff": d, "ci_low": lo, "ci_high": hi})
     return pd.DataFrame(aucs), pd.DataFrame(paired)
 
 
