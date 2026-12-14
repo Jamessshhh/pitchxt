@@ -14,6 +14,7 @@ NAME_COLOURS = {
     "threat share, Spearman + 5 s look-ahead": "#7b2d8e",
     "graph attention network (learned)": "#2a9d8f",
     "graph network, trained with player dropout": "#8fd3c7",
+    "gradient-boosted trees on geometry": "#6d6875",
 }
 LINE_STYLES = {"xT at ball": ("#9aa5b1", "o"), "depth": ("#d9a441", "s"),
                "published": ("#d6455d", "^"), "look-ahead": ("#7b2d8e", "D"), "graph network": ("#2a9d8f", "P"),

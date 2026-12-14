@@ -43,19 +43,22 @@ def _external_summary(horizon_s, sc_ids, grid):
     summary.to_csv(path, index=False)
     return summary
 
+
 GNN_KEEP = ["attacking depth (own - opponent)", "threat share, Spearman control x xT",
-            "threat share, Spearman + 5 s look-ahead", "graph attention network (learned)"]
+            "threat share, Spearman + 5 s look-ahead", "gradient-boosted trees on geometry",
+            "graph attention network (learned)"]
 OOF_PATH = ROOT / "data" / "processed" / "gnn_oof_gnn_full.parquet"      # written by scripts/gnn_ablation.py
+GBM_PATH = ROOT / "data" / "processed" / "gbm_oof_gbm_geo.parquet"       # written by scripts/gbm_baseline.py
 
 
 def _gnn_summary(horizon_s, games, grid):
-    """AUC summary of the cross-validated graph network next to the hand-built scores, cached."""
+    """AUC summary of the cross-validated network and trees next to the hand-built scores, cached."""
     path = ROOT / "data" / "processed" / f"gnn_summary_{horizon_s}s.csv"
     if path.exists():
         return pd.read_csv(path)
-    oof = pd.read_parquet(OOF_PATH)[["game", "frame", "team", "gnn"]]
     table, _ = run_validation(games, grid, horizon_s=horizon_s, tuned=TUNED_PARAMS)
-    table = table.merge(oof, on=["game", "frame", "team"], how="inner")
+    for f in (OOF_PATH, GBM_PATH):
+        table = table.merge(pd.read_parquet(f), on=["game", "frame", "team"], how="inner")
     summary = _summarise(table)
     summary = summary[summary["score"].isin(GNN_KEEP)]
     summary.to_csv(path, index=False)
@@ -128,12 +131,12 @@ def main():
         detection_chart(bins, "External test: AUC by tracking quality", OUT / "external_by_detection.png")
         print("saved external_by_detection.png")
 
-        # 6. learned vs hand-built (out-of-fold predictions saved by scripts/gnn_ablation.py)
-    if OOF_PATH.exists():
+    # 7. learned vs hand-built (out-of-fold predictions saved by scripts/gnn_ablation.py and scripts/gbm_baseline.py)
+    if OOF_PATH.exists() and GBM_PATH.exists():
         gnn_results = [_gnn_summary(h, GAMES, grid) for h in horizons]
         validation_chart(gnn_results, horizons,
-                        f"Graph network (cross-validated by match) vs hand-built scores: {len(GAMES)} matches, {n_shots} shots",
-                        OUT / "gnn_auc.png")
+                         f"Graph network and trees (cross-validated by match) vs hand-built scores: {len(GAMES)} matches, {n_shots} shots",
+                         OUT / "gnn_auc.png")
         print("saved gnn_auc.png")
 
 

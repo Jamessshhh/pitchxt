@@ -28,6 +28,7 @@ ALL_SCORES = (
     ("share_voronoi", "threat share, Voronoi control x xT"),
     ("share", "threat share, Spearman control x xT"),
     ("share_tuned", "threat share, Spearman + 5 s look-ahead"),
+    ("gbm_geo", "gradient-boosted trees on geometry"),
     ("gnn", "graph attention network (learned)"),
     ("gnn_dropout", "graph network, trained with player dropout"),
 )
